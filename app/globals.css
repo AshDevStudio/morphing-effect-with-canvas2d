@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  font-size: 16px;
+  --color-text: #38383d;
+  --color-bg: #fff;
+  --color-link: #38383d;
+  --color-link-hover: #000;
+  --page-padding: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media screen and (min-width: 53em) {
+  :root {
+    --page-padding: 2rem 3rem;
+  }
+}
+
+a {
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  color: var(--color-link);
+  outline: none;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  border-bottom-color: transparent;
+}
+
+a:focus-visible {
+  outline: 2px solid red;
+  outline-offset: 2px;
+  background: transparent;
+}
+
+main.loading::before,
+main.loading::after {
+  content: "";
+  position: fixed;
+  z-index: 10000;
+}
+
+main.loading::before {
+  inset: 0;
+  background: rgba(255, 255, 255, 0.001);
+}
+
+main.loading::after {
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 1px;
+  margin-left: -50px;
+  background: var(--color-link);
+  animation: loaderAnim 1.5s ease-in-out infinite alternate forwards;
+}
+
+@keyframes loaderAnim {
+  0% {
+    transform: scaleX(0);
+    transform-origin: 0% 50%;
+  }
+
+  50% {
+    transform: scaleX(1);
+    transform-origin: 0% 50%;
+  }
+
+  50.1% {
+    transform: scaleX(1);
+    transform-origin: 100% 50%;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+}
+
+.frame {
+  text-align: center;
+  padding: 1rem;
+  position: relative;
+  width: 100%;
+  display: grid;
+  z-index: 10;
+  row-gap: 1rem;
+  column-gap: 2rem;
+  pointer-events: none;
+  justify-items: center;
+  align-items: center;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "title"
+    "links"
+    "tags";
+}
+
+.frame a {
+  pointer-events: auto;
+}
+
+.frame__title {
+  grid-area: title;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 300;
+  margin: 0;
+}
+
+.frame__title span {
+  display: block;
+  font-size: 1rem;
+}
+
+.frame__links,
+.frame__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.frame__links {
+  grid-area: links;
+}
+
+.frame__tags {
+  grid-area: tags;
+}
+
+@media screen and (min-width: 53em) {
+  .frame {
+    position: fixed;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    justify-items: start;
+    padding: var(--page-padding);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-content: space-between;
+    grid-template-areas:
+      "title links"
+      "tags tags";
+  }
+
+  .frame__links {
+    justify-self: end;
+  }
+
+  .frame__tags {
+    align-self: end;
+  }
+}
+
+.content {
+  display: flex;
+  min-height: 100dvh;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+}
+
+.switcher-container {
+  height: 30vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 24px;
+  align-items: center;
+}
+
+.switcher-progress {
+  font-size: 36px;
+  font-weight: 300;
+}
+
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.switcher-button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.switcher-button-wrapper button {
+  background: none;
+  border: none;
+  aspect-ratio: 1;
+  width: clamp(24px, 5vw, 48px);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.canvas-wrapper {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-wrapper canvas {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
 }
